@@ -88,9 +88,13 @@ all 25 training weeks. One week of weather is always narrow next to six months
 of it: the temperature PSI reached 5.7 inside the training period. With the
 calibrated thresholds, data drift fires in 18 weeks instead of 78.
 
+One of those 18 points at a problem in the data rather than the weather: weekday
+drift in the week of 29 October 2012, which is missing 36 hours from the Monday
+and Tuesday. The dataset's readme links 30 October 2012 to Hurricane Sandy.
+
 The live run through the stack and `scripts/evaluate.py`, which runs the same
 checks straight on the CSV, agree on every week: the same drifted features, the
-same alerts, and every number within 4e-15.
+same drift and error flags, and every number within 4e-15.
 
 ## The thing I did not expect
 
@@ -105,10 +109,7 @@ drift followed the weather instead:
 | 2012, 2 July to 6 August | 6 of 6 | 3.9x to 5.2x |
 
 The same hot weeks fire in both years. In 2012 they count as catches only
-because the error was already high. One of the other alarms did point at
-something real: weekday drift in the week of 29 October 2012, which is missing
-36 hours from the Monday and Tuesday. The dataset's readme links 30 October 2012
-to Hurricane Sandy.
+because the error was already high.
 
 What changed was demand. The same week a year apart:
 
@@ -121,6 +122,11 @@ From July to December the average went from 162 rentals an hour in 2011 to 255 i
 2012, while the model's average prediction stayed at 147 and 150. More people
 were using the bikes in the same weather, so there was nothing for the input
 checks to see. Only the labels showed it.
+
+This is the argument for logging the labels next to the predictions. Drift
+checks need no labels, which makes them cheap, but they can only see the inputs.
+When the inputs stay the same and the world around them changes, only the error
+shows it.
 
 ## Prerequisites
 
@@ -170,14 +176,16 @@ docker compose down -v
 
 ## What a successful run looks like
 
-The model is trained while the image builds:
+The model trains while the image builds. The build output, saved in
+`evidence/logs/compose-up.log`, includes:
 
 ```
 [train] 3400 training hours, test MAE 19.9 bikes an hour
 [train] drift thresholds from 25 weeks of January to June 2011, model 299b3ccb1341
 ```
 
-`docker compose logs setup`:
+`docker compose logs --no-log-prefix setup` prints these lines twice, because
+setup runs twice (see below):
 
 ```
 [setup] indices ready: predictions, labels, monitoring, alerts
@@ -194,7 +202,7 @@ The replay:
 [replay] sent 13129 predictions and 13129 labels in 131.3 s
 ```
 
-`docker compose logs monitor`:
+`docker compose logs --no-log-prefix monitor`:
 
 ```
 [monitor] week of 2011-06-27: 72 hours, too few to check
@@ -219,7 +227,7 @@ Five things should be true afterwards:
 - `monitoring` holds 78 weeks, 18 with data drift and 64 with the error over 2x
 - every one of those weeks is listed by its rule, in the `alerts` index and in Kibana's server log
 - the dashboard looks like the screenshot below
-- `pytest -v` passes all 44 tests
+- `pytest -v` passes all 45 tests
 
 The number of alert documents changes between runs (31 in the committed run),
 because each rule runs every 5 seconds and one alert lists every week checked
@@ -305,25 +313,26 @@ monitor's checks from `app/drift.py` over every week of the CSV.
 ## Running the tests
 
 ```bash
-pytest -m "not stack" -v     # 39 tests, no stack needed
-pytest -v                    # all 44, with the stack up and the replay finished
+pytest -m "not stack" -v     # 40 tests, no stack needed
+pytest -v                    # all 45, with the stack up and the replay finished
 ```
 
 They cover the PSI maths and the thresholds, the API's input checks and what it
 logs, the replay order, the committed evidence (re-running the whole evaluation,
 the live run against it, every flagged week alerted), the compose file (ports on
-localhost only, locked down containers, pinned images), and with the stack up,
+localhost only, locked down containers, the app image never pulled, pinned
+images), and with the stack up,
 what Logstash indexed, the monitor's weeks, the rules and the dashboard. The
 stack tests expect exactly the replayed hours, so run them before sending
 requests of your own. Warnings count as failures.
 
 ## CI
 
-`.github/workflows/ci.yml` runs two jobs on every push to main. The first runs the 39
+`.github/workflows/ci.yml` runs two jobs on every push to main. The first runs the 40
 tests that need no stack, which includes re-running the evaluation and comparing
 it with the committed `evidence/evaluation.json`. The second starts the whole
 stack on the runner, replays the 18 months, waits until every week is checked and
-alerted, runs all 44 tests on that run's results, and uploads the compose logs
+alerted, runs all 45 tests on that run's results, and uploads the compose logs
 and the exported files. Building the image for x86 gives the same model file as
 on my arm64 Mac (`299b3ccb1341`), so CI checks the same model.
 
@@ -342,7 +351,7 @@ on my arm64 Mac (`299b3ccb1341`), so CI checks the same model.
 | `evidence/logs/monitor.log` | The monitor's line for every week |
 | `evidence/logs/export.log` | The export summary |
 | `evidence/logs/kibana-server-log-alerts.log` | The 31 alerts as Kibana logged them |
-| `evidence/test-run.txt` | All 44 tests passing against the live stack |
+| `evidence/test-run.txt` | All 45 tests passing against the live stack |
 | `evidence/screenshots/` | The dashboard, the Data drift rule, and the alerts in Discover |
 
 ## What I changed from the original lab
@@ -362,16 +371,17 @@ adds drift to batches of synthetic data and logs where it added it.
 | **Kibana from code** | The data views, Lens charts, dashboard and rules are created by a setup container |
 | **Alerting** | Two rules writing to an alerts index and the Kibana server log |
 | **Elastic 9.5.7** | Images pinned by digest, ports bound to localhost, app containers read only with no Linux capabilities |
-| **Tests and CI** | 44 tests, with CI running the full stack and the replay on every push to main |
+| **Tests and CI** | 45 tests, with CI running the full stack and the replay on every push to main |
 | **Committed evidence** | Logs, exported results, screenshots and the chart |
 
 ## Things that caught me out
 
 **Kibana 9 would not import my Lens charts without a migration version.** Without
 `typeMigrationVersion` on each saved object, Kibana treats it as the oldest
-format and runs every Lens migration on it, and the import failed with a 500 and
-a TypeError from inside one of those migrations. Marking the objects as 8.9.0, so
-only the later migrations run, fixed it.
+format and runs every Lens migration on it. The import failed with a 500, and
+Kibana's log showed `Cannot read properties of undefined (reading 'layers')` from
+inside those migrations. Marking the Lens, dashboard and search objects as 8.9.0,
+so only the later migrations run, fixed it.
 
 **Kibana's settings API is closed to outside clients in version 9.** Setting the
 time zone and the first day of the week through `/api/kibana/settings` returned a
@@ -383,6 +393,13 @@ depends on setup finishing, and compose runs the finished setup container again.
 It is safe to repeat: indices are only created if missing, the Kibana objects are
 overwritten and the two rules are replaced. `evidence/logs/setup.log` shows both
 runs.
+
+**Compose tried to pull my own image from Docker Hub.** setup, monitor and replay
+run the image the api service builds. On a machine where it had not been built
+yet, compose tried to pull it first, printed two `pull access denied` errors, then
+built it and carried on. My own runs never showed this, because the image was
+already there. `pull_policy: never` on those three services stops it, and
+`tests/test_compose.py` checks for it.
 
 **The model version depended on the number of CPU threads.** The version is a
 hash of `model.joblib`, and training on several threads gave a different file
@@ -405,7 +422,7 @@ elk/                          Kibana and Logstash config and the Logstash pipeli
 scripts/evaluate.py           the same weekly checks without the stack
 scripts/export_evidence.py    waits for the monitor and the alerts, saves their output
 scripts/report.py             draws the chart
-tests/                        44 tests
+tests/                        45 tests
 data/hour.csv                 UCI Bike Sharing, hourly
 evidence/                     committed output, logs and screenshots
 docker-compose.yml            the stack
