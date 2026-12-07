@@ -1,0 +1,132 @@
+# docker compose up --build --wait api monitor   Elasticsearch, Kibana, Logstash, the API and the monitor
+# docker compose run --rm replay                 sends July 2011 to December 2012 through the API
+name: monitoring
+
+x-locked-down: &locked-down
+  read_only: true
+  tmpfs:
+    - /tmp
+  cap_drop:
+    - ALL
+  security_opt:
+    - no-new-privileges:true
+
+services:
+  elasticsearch:
+    image: elasticsearch:9.5.7@sha256:5de5288b464c7bc4445637979d505255fc673fa45ad938ba846badc866c4464d
+    environment:
+      discovery.type: single-node
+      # Local only and bound to 127.0.0.1 below, so security is off to keep setup to one command.
+      xpack.security.enabled: "false"
+      xpack.ml.enabled: "false"
+      # Without this a nearly full laptop disk makes Elasticsearch refuse new documents.
+      cluster.routing.allocation.disk.threshold_enabled: "false"
+      ES_JAVA_OPTS: -Xms512m -Xmx512m
+    volumes:
+      - esdata:/usr/share/elasticsearch/data
+    ports:
+      - "127.0.0.1:9200:9200"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs 'http://localhost:9200/_cluster/health?wait_for_status=yellow&timeout=2s' > /dev/null"]
+      interval: 10s
+      timeout: 5s
+      start_period: 60s
+      start_interval: 2s
+      retries: 5
+
+  kibana:
+    image: kibana:9.5.7@sha256:fae308901fedd4bc46f34427aff4b96584c5cf00b466b840518178ef88c718b5
+    volumes:
+      - ./elk/kibana/kibana.yml:/usr/share/kibana/config/kibana.yml:ro
+    ports:
+      - "127.0.0.1:5601:5601"
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost:5601/api/status | grep -q '\"level\":\"available\"'"]
+      interval: 10s
+      timeout: 5s
+      start_period: 120s
+      start_interval: 3s
+      retries: 5
+
+  # Creates the indices, the dashboard and the alert rules, then exits.
+  setup:
+    image: monitoring-app:latest
+    command: ["python", "-m", "app.setup"]
+    environment:
+      ES_URL: http://elasticsearch:9200
+      KIBANA_URL: http://kibana:5601
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+      kibana:
+        condition: service_healthy
+    healthcheck:
+      disable: true
+    <<: *locked-down
+
+  api:
+    build: .
+    image: monitoring-app:latest
+    volumes:
+      - logs:/logs
+    ports:
+      - "127.0.0.1:8000:8000"
+    <<: *locked-down
+
+  logstash:
+    image: logstash:9.5.7@sha256:22bf21f31715e0fe0830805c9fea1ac12bd535634f1197f8bf977804278bd8f2
+    volumes:
+      - ./elk/logstash/pipeline:/usr/share/logstash/pipeline:ro
+      - ./elk/logstash/config/logstash.yml:/usr/share/logstash/config/logstash.yml:ro
+      - logs:/logs:ro
+    environment:
+      LS_JAVA_OPTS: -Xms256m -Xmx256m
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+      # The API creates the logs volume first, so it owns the files it writes.
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost:9600/_node/pipelines/main > /dev/null"]
+      interval: 10s
+      timeout: 5s
+      start_period: 60s
+      start_interval: 2s
+      retries: 5
+
+  monitor:
+    image: monitoring-app:latest
+    command: ["python", "-m", "app.monitor"]
+    environment:
+      ES_URL: http://elasticsearch:9200
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+    restart: on-failure
+    healthcheck:
+      disable: true
+    <<: *locked-down
+
+  replay:
+    image: monitoring-app:latest
+    command: ["python", "-m", "app.replay", "--api", "http://api:8000"]
+    depends_on:
+      api:
+        condition: service_healthy
+      logstash:
+        condition: service_healthy
+      monitor:
+        condition: service_started
+    healthcheck:
+      disable: true
+    profiles:
+      - replay
+    <<: *locked-down
+
+volumes:
+  esdata:
+  logs:

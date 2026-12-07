@@ -1,0 +1,5 @@
+api.http.host: "0.0.0.0"
+# One worker keeps events in the order they were written.
+pipeline.workers: 1
+pipeline.batch.size: 125
+pipeline.batch.delay: 50

@@ -1,0 +1,24 @@
+server.host: "0.0.0.0"
+server.name: kibana
+server.publicBaseUrl: "http://localhost:5601"
+elasticsearch.hosts: ["http://elasticsearch:9200"]
+
+# Alerting stores its rules encrypted, so it needs a fixed key. This stack only runs
+# locally with no credentials in it, so the key is not a secret.
+xpack.encryptedSavedObjects.encryptionKey: "local-monitoring-lab-key-not-a-secret-0001"
+
+# The replay covers 18 months in about two minutes, so rules check every 5 seconds.
+xpack.alerting.rules.minimumScheduleInterval.value: "5s"
+
+# The data's own clock, with weeks starting on Monday like the monitor's weeks.
+uiSettings.overrides:
+  "dateFormat:tz": "UTC"
+  "dateFormat:dow": "Monday"
+  "defaultIndex": "dv-monitoring"
+
+# The local stack runs without security on purpose, so the banner about it is off.
+xpack.security.showInsecureClusterWarning: false
+
+telemetry.optIn: false
+telemetry.allowChangingOptInStatus: false
+newsfeed.enabled: false
