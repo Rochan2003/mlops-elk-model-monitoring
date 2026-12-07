@@ -1,0 +1,50 @@
+ Container monitoring-api-1 Running 
+ Container monitoring-elasticsearch-1 Running 
+ Container monitoring-kibana-1 Running 
+ Container monitoring-monitor-1 Running 
+ Container monitoring-logstash-1 Creating 
+ Container monitoring-logstash-1 Created 
+ Container monitoring-elasticsearch-1 Waiting 
+ Container monitoring-elasticsearch-1 Healthy 
+ Container monitoring-elasticsearch-1 Waiting 
+ Container monitoring-kibana-1 Waiting 
+ Container monitoring-kibana-1 Healthy 
+ Container monitoring-elasticsearch-1 Healthy 
+ Container monitoring-setup-1 Starting 
+ Container monitoring-setup-1 Started 
+ Container monitoring-setup-1 Waiting 
+ Container monitoring-api-1 Waiting 
+ Container monitoring-setup-1 Waiting 
+ Container monitoring-api-1 Healthy 
+ Container monitoring-setup-1 Exited 
+ Container monitoring-setup-1 Exited 
+ Container monitoring-logstash-1 Starting 
+ Container monitoring-logstash-1 Started 
+ Container monitoring-logstash-1 Waiting 
+ Container monitoring-api-1 Waiting 
+ Container monitoring-api-1 Healthy 
+ Container monitoring-logstash-1 Healthy 
+ Container monitoring-replay-run-3bfcd9408a44 Creating 
+ Container monitoring-replay-run-3bfcd9408a44 Created 
+[replay] 2011-07: 744 hours sent
+[replay] 2011-08: 731 hours sent
+[replay] 2011-09: 717 hours sent
+[replay] 2011-10: 743 hours sent
+[replay] 2011-11: 719 hours sent
+[replay] 2011-12: 741 hours sent
+[replay] 2012-01: 741 hours sent
+[replay] 2012-02: 692 hours sent
+[replay] 2012-03: 743 hours sent
+[replay] 2012-04: 718 hours sent
+[replay] 2012-05: 744 hours sent
+[replay] 2012-06: 720 hours sent
+[replay] 2012-07: 744 hours sent
+[replay] 2012-08: 744 hours sent
+[replay] 2012-09: 720 hours sent
+[replay] 2012-10: 708 hours sent
+[replay] 2012-11: 718 hours sent
+[replay] 2012-12: 742 hours sent
+[replay] sent 13129 predictions and 13129 labels in 131.3 s
+real 147.02
+user 0.09
+sys 0.08

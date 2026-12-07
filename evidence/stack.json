@@ -1,0 +1,42 @@
+{
+ "elasticsearch": "9.5.7",
+ "documents": {
+  "predictions": 13129,
+  "labels": 13129,
+  "monitoring": 78,
+  "alerts": 31
+ },
+ "model_version": [
+  "299b3ccb1341"
+ ],
+ "rules": [
+  {
+   "name": "Data drift",
+   "enabled": true,
+   "schedule": "5s",
+   "query": "{\"query\": {\"term\": {\"data_drift\": true}}}",
+   "last_status": "active",
+   "last_outcome": "succeeded",
+   "actions": [
+    ".index",
+    ".server-log"
+   ]
+  },
+  {
+   "name": "Model error over 2x",
+   "enabled": true,
+   "schedule": "5s",
+   "query": "{\"query\": {\"term\": {\"error_alert\": true}}}",
+   "last_status": "active",
+   "last_outcome": "succeeded",
+   "actions": [
+    ".index",
+    ".server-log"
+   ]
+  }
+ ],
+ "dashboard": {
+  "title": "Model monitoring",
+  "panels": 10
+ }
+}

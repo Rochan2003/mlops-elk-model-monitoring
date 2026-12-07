@@ -1,0 +1,6 @@
+[setup] indices ready: predictions, labels, monitoring, alerts
+[setup] imported 15 Kibana objects, including the Model monitoring dashboard
+[setup] alert rules: Data drift, Model error over 2x
+[setup] indices ready: predictions, labels, monitoring, alerts
+[setup] imported 15 Kibana objects, including the Model monitoring dashboard
+[setup] alert rules: Data drift, Model error over 2x

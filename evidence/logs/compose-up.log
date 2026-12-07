@@ -1,0 +1,115 @@
+ Image monitoring-app:latest Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 599B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.13kB done
+#2 DONE 0.0s
+
+#3 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#3 DONE 0.5s
+
+#4 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#4 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 done
+#4 CACHED
+
+#5 [internal] load metadata for docker.io/library/python:3.12.16-slim-trixie@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#5 DONE 0.3s
+
+#6 [internal] load .dockerignore
+#6 transferring context: 105B done
+#6 DONE 0.0s
+
+#7 [stage-0 1/8] FROM docker.io/library/python:3.12.16-slim-trixie@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#7 resolve docker.io/library/python:3.12.16-slim-trixie@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 done
+#7 DONE 0.0s
+
+#8 [internal] load build context
+#8 transferring context: 12.34kB done
+#8 DONE 0.0s
+
+#9 [stage-0 4/8] COPY requirements.txt .
+#9 CACHED
+
+#10 [stage-0 5/8] RUN --mount=type=cache,target=/root/.cache/pip pip install -r requirements.txt
+#10 CACHED
+
+#11 [stage-0 3/8] WORKDIR /app
+#11 CACHED
+
+#12 [stage-0 2/8] RUN useradd --create-home --uid 1000 app && mkdir /logs && chown app:app /logs
+#12 CACHED
+
+#13 [stage-0 6/8] COPY data/hour.csv data/
+#13 CACHED
+
+#14 [stage-0 7/8] COPY app/ app/
+#14 DONE 0.0s
+
+#15 [stage-0 8/8] RUN python -m app.train --out model
+#15 1.344 [train] 3400 training hours, test MAE 19.9 bikes an hour
+#15 1.344 [train] drift thresholds from 25 weeks of January to June 2011, model 299b3ccb1341
+#15 DONE 1.4s
+
+#16 exporting to image
+#16 exporting layers 0.0s done
+#16 exporting manifest sha256:e5143a2a973bcdd5490025e4ddf43576fc6055604d6480017bb9d7aa6b9948ea
+#16 exporting manifest sha256:e5143a2a973bcdd5490025e4ddf43576fc6055604d6480017bb9d7aa6b9948ea done
+#16 exporting config sha256:07d760bb12559d3fc7cd3878a6ea238ea32e7809e9501f1fd6c54a691a0d37f0 done
+#16 exporting attestation manifest sha256:e9a84485a3104ae82964cb8e968d7a5d7aca6e885705fff4dfd9a6af2cfedd8d done
+#16 exporting manifest list sha256:eac6be84c40a7859fd010e0962c66d29b2a9c2fbecf250c3b92f816dc294af02 done
+#16 naming to docker.io/library/monitoring-app:latest done
+#16 unpacking to docker.io/library/monitoring-app:latest 0.0s done
+#16 DONE 0.1s
+
+#17 resolving provenance for metadata file
+#17 DONE 0.0s
+ Image monitoring-app:latest Built 
+ Network monitoring_default Creating 
+ Network monitoring_default Created 
+ Volume monitoring_esdata Creating 
+ Volume monitoring_esdata Created 
+ Volume monitoring_logs Creating 
+ Volume monitoring_logs Created 
+ Container monitoring-elasticsearch-1 Creating 
+ Container monitoring-api-1 Creating 
+ Container monitoring-api-1 Created 
+ Container monitoring-elasticsearch-1 Created 
+ Container monitoring-kibana-1 Creating 
+ Container monitoring-kibana-1 Created 
+ Container monitoring-setup-1 Creating 
+ Container monitoring-setup-1 Created 
+ Container monitoring-monitor-1 Creating 
+ Container monitoring-monitor-1 Created 
+ Container monitoring-elasticsearch-1 Starting 
+ Container monitoring-api-1 Starting 
+ Container monitoring-elasticsearch-1 Started 
+ Container monitoring-elasticsearch-1 Waiting 
+ Container monitoring-api-1 Started 
+ Container monitoring-elasticsearch-1 Healthy 
+ Container monitoring-kibana-1 Starting 
+ Container monitoring-kibana-1 Started 
+ Container monitoring-kibana-1 Waiting 
+ Container monitoring-elasticsearch-1 Waiting 
+ Container monitoring-elasticsearch-1 Healthy 
+ Container monitoring-kibana-1 Healthy 
+ Container monitoring-setup-1 Starting 
+ Container monitoring-setup-1 Started 
+ Container monitoring-setup-1 Waiting 
+ Container monitoring-setup-1 Exited 
+ Container monitoring-monitor-1 Starting 
+ Container monitoring-monitor-1 Started 
+ Container monitoring-kibana-1 Waiting 
+ Container monitoring-setup-1 Waiting 
+ Container monitoring-api-1 Waiting 
+ Container monitoring-monitor-1 Waiting 
+ Container monitoring-elasticsearch-1 Waiting 
+ Container monitoring-setup-1 Exited 
+ Container monitoring-monitor-1 Healthy 
+ Container monitoring-elasticsearch-1 Healthy 
+ Container monitoring-api-1 Healthy 
+ Container monitoring-kibana-1 Healthy 
+real 36.06
+user 0.16
+sys 0.17

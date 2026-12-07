@@ -1,0 +1,157 @@
+[
+ {
+  "rule": "Data drift",
+  "weeks": "2011-08-29 (windspeed) 2011-08-08 (temp, atemp) 2011-08-01 (temp, atemp) 2011-07-25 (weathersit, temp, atemp) 2011-07-18 (temp, atemp) 2011-07-11 (weathersit, atemp) 2011-07-04 (temp, atemp) ",
+  "@timestamp": "2026-12-07T01:55:32.370Z"
+ },
+ {
+  "rule": "Model error over 2x",
+  "weeks": "2011-09-05 (2.2x) 2011-08-22 (2.1x) ",
+  "@timestamp": "2026-12-07T01:55:35.360Z"
+ },
+ {
+  "rule": "Data drift",
+  "weeks": "2011-09-19 (hum, windspeed) 2011-09-05 (hum) ",
+  "@timestamp": "2026-12-07T01:55:38.371Z"
+ },
+ {
+  "rule": "Model error over 2x",
+  "weeks": "2011-09-19 (2.2x) ",
+  "@timestamp": "2026-12-07T01:55:41.398Z"
+ },
+ {
+  "rule": "Model error over 2x",
+  "weeks": "2011-10-24 (2.2x) 2011-10-17 (2.3x) ",
+  "@timestamp": "2026-12-07T01:55:44.380Z"
+ },
+ {
+  "rule": "Model error over 2x",
+  "weeks": "2011-11-14 (2.0x) 2011-11-07 (2.5x) 2011-10-31 (2.9x) ",
+  "@timestamp": "2026-12-07T01:55:50.358Z"
+ },
+ {
+  "rule": "Model error over 2x",
+  "weeks": "2011-12-12 (2.8x) 2011-12-05 (2.6x) 2011-11-28 (2.9x) 2011-11-21 (2.0x) ",
+  "@timestamp": "2026-12-07T01:55:56.363Z"
+ },
+ {
+  "rule": "Model error over 2x",
+  "weeks": "2011-12-19 (2.3x) ",
+  "@timestamp": "2026-12-07T01:55:59.379Z"
+ },
+ {
+  "rule": "Model error over 2x",
+  "weeks": "2012-01-16 (2.6x) 2012-01-09 (2.7x) 2012-01-02 (2.4x) ",
+  "@timestamp": "2026-12-07T01:56:05.412Z"
+ },
+ {
+  "rule": "Model error over 2x",
+  "weeks": "2012-02-06 (3.1x) 2012-01-30 (3.4x) 2012-01-23 (3.7x) ",
+  "@timestamp": "2026-12-07T01:56:11.395Z"
+ },
+ {
+  "rule": "Model error over 2x",
+  "weeks": "2012-02-27 (3.2x) 2012-02-20 (3.5x) 2012-02-13 (3.5x) ",
+  "@timestamp": "2026-12-07T01:56:14.360Z"
+ },
+ {
+  "rule": "Model error over 2x",
+  "weeks": "2012-03-19 (5.1x) 2012-03-12 (4.5x) 2012-03-05 (4.1x) ",
+  "@timestamp": "2026-12-07T01:56:20.357Z"
+ },
+ {
+  "rule": "Model error over 2x",
+  "weeks": "2012-04-16 (4.6x) 2012-04-09 (5.5x) 2012-04-02 (5.9x) 2012-03-26 (6.0x) ",
+  "@timestamp": "2026-12-07T01:56:26.411Z"
+ },
+ {
+  "rule": "Model error over 2x",
+  "weeks": "2012-04-23 (4.8x) ",
+  "@timestamp": "2026-12-07T01:56:29.373Z"
+ },
+ {
+  "rule": "Data drift",
+  "weeks": "2012-05-21 (hum) ",
+  "@timestamp": "2026-12-07T01:56:35.403Z"
+ },
+ {
+  "rule": "Model error over 2x",
+  "weeks": "2012-05-21 (3.5x) 2012-05-14 (4.7x) 2012-05-07 (4.2x) 2012-04-30 (4.3x) ",
+  "@timestamp": "2026-12-07T01:56:35.406Z"
+ },
+ {
+  "rule": "Model error over 2x",
+  "weeks": "2012-06-11 (5.2x) 2012-06-04 (5.1x) 2012-05-28 (4.9x) ",
+  "@timestamp": "2026-12-07T01:56:41.396Z"
+ },
+ {
+  "rule": "Model error over 2x",
+  "weeks": "2012-07-02 (3.9x) 2012-06-25 (4.1x) 2012-06-18 (3.8x) ",
+  "@timestamp": "2026-12-07T01:56:44.395Z"
+ },
+ {
+  "rule": "Data drift",
+  "weeks": "2012-07-02 (temp, atemp) ",
+  "@timestamp": "2026-12-07T01:56:44.397Z"
+ },
+ {
+  "rule": "Model error over 2x",
+  "weeks": "2012-07-16 (4.5x) 2012-07-09 (4.6x) ",
+  "@timestamp": "2026-12-07T01:56:50.392Z"
+ },
+ {
+  "rule": "Data drift",
+  "weeks": "2012-07-16 (atemp) 2012-07-09 (temp, atemp) ",
+  "@timestamp": "2026-12-07T01:56:50.392Z"
+ },
+ {
+  "rule": "Model error over 2x",
+  "weeks": "2012-08-13 (5.1x) 2012-08-06 (4.9x) 2012-07-30 (5.1x) 2012-07-23 (5.2x) ",
+  "@timestamp": "2026-12-07T01:56:56.391Z"
+ },
+ {
+  "rule": "Data drift",
+  "weeks": "2012-08-06 (temp, atemp) 2012-07-30 (temp, atemp) 2012-07-23 (weathersit, temp, atemp) ",
+  "@timestamp": "2026-12-07T01:56:56.392Z"
+ },
+ {
+  "rule": "Model error over 2x",
+  "weeks": "2012-08-27 (5.0x) 2012-08-20 (4.9x) ",
+  "@timestamp": "2026-12-07T01:56:59.365Z"
+ },
+ {
+  "rule": "Model error over 2x",
+  "weeks": "2012-09-24 (6.5x) 2012-09-17 (6.3x) 2012-09-10 (6.6x) 2012-09-03 (5.4x) ",
+  "@timestamp": "2026-12-07T01:57:05.387Z"
+ },
+ {
+  "rule": "Data drift",
+  "weeks": "2012-09-10 (weathersit) ",
+  "@timestamp": "2026-12-07T01:57:05.390Z"
+ },
+ {
+  "rule": "Model error over 2x",
+  "weeks": "2012-10-22 (6.5x) 2012-10-15 (6.7x) 2012-10-08 (7.6x) 2012-10-01 (5.8x) ",
+  "@timestamp": "2026-12-07T01:57:11.444Z"
+ },
+ {
+  "rule": "Model error over 2x",
+  "weeks": "2012-10-29 (6.6x) ",
+  "@timestamp": "2026-12-07T01:57:14.389Z"
+ },
+ {
+  "rule": "Data drift",
+  "weeks": "2012-10-29 (weekday) ",
+  "@timestamp": "2026-12-07T01:57:14.390Z"
+ },
+ {
+  "rule": "Model error over 2x",
+  "weeks": "2012-11-19 (4.2x) 2012-11-12 (6.4x) 2012-11-05 (6.8x) ",
+  "@timestamp": "2026-12-07T01:57:20.391Z"
+ },
+ {
+  "rule": "Model error over 2x",
+  "weeks": "2012-12-17 (4.1x) 2012-12-10 (6.5x) 2012-12-03 (6.3x) 2012-11-26 (6.4x) ",
+  "@timestamp": "2026-12-07T01:57:26.446Z"
+ }
+]

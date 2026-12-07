@@ -1,0 +1,80 @@
+[monitor] watching predictions and labels, model 299b3ccb1341
+[monitor] week of 2011-06-27: 72 hours, too few to check
+[monitor] week of 2011-07-04: error 1.53x the test error, drift in temp, atemp
+[monitor] week of 2011-07-11: error 1.24x the test error, drift in weathersit, atemp
+[monitor] week of 2011-07-18: error 1.39x the test error, drift in temp, atemp
+[monitor] week of 2011-07-25: error 1.13x the test error, drift in weathersit, temp, atemp
+[monitor] week of 2011-08-01: error 1.27x the test error, drift in temp, atemp
+[monitor] week of 2011-08-08: error 1.23x the test error, drift in temp, atemp
+[monitor] week of 2011-08-15: error 1.19x the test error, no data drift
+[monitor] week of 2011-08-22: error 2.12x the test error, no data drift
+[monitor] week of 2011-08-29: error 1.13x the test error, drift in windspeed
+[monitor] week of 2011-09-05: error 2.17x the test error, drift in hum
+[monitor] week of 2011-09-12: error 1.33x the test error, no data drift
+[monitor] week of 2011-09-19: error 2.16x the test error, drift in hum, windspeed
+[monitor] week of 2011-09-26: error 1.58x the test error, no data drift
+[monitor] week of 2011-10-03: error 1.92x the test error, no data drift
+[monitor] week of 2011-10-10: error 1.92x the test error, no data drift
+[monitor] week of 2011-10-17: error 2.30x the test error, no data drift
+[monitor] week of 2011-10-24: error 2.24x the test error, no data drift
+[monitor] week of 2011-10-31: error 2.86x the test error, no data drift
+[monitor] week of 2011-11-07: error 2.54x the test error, no data drift
+[monitor] week of 2011-11-14: error 2.05x the test error, no data drift
+[monitor] week of 2011-11-21: error 2.05x the test error, no data drift
+[monitor] week of 2011-11-28: error 2.87x the test error, no data drift
+[monitor] week of 2011-12-05: error 2.62x the test error, no data drift
+[monitor] week of 2011-12-12: error 2.81x the test error, no data drift
+[monitor] week of 2011-12-19: error 2.29x the test error, no data drift
+[monitor] week of 2011-12-26: error 1.47x the test error, no data drift
+[monitor] week of 2012-01-02: error 2.41x the test error, no data drift
+[monitor] week of 2012-01-09: error 2.68x the test error, no data drift
+[monitor] week of 2012-01-16: error 2.57x the test error, no data drift
+[monitor] week of 2012-01-23: error 3.69x the test error, no data drift
+[monitor] week of 2012-01-30: error 3.37x the test error, no data drift
+[monitor] week of 2012-02-06: error 3.13x the test error, no data drift
+[monitor] week of 2012-02-13: error 3.48x the test error, no data drift
+[monitor] week of 2012-02-20: error 3.54x the test error, no data drift
+[monitor] week of 2012-02-27: error 3.18x the test error, no data drift
+[monitor] week of 2012-03-05: error 4.14x the test error, no data drift
+[monitor] week of 2012-03-12: error 4.45x the test error, no data drift
+[monitor] week of 2012-03-19: error 5.11x the test error, no data drift
+[monitor] week of 2012-03-26: error 6.00x the test error, no data drift
+[monitor] week of 2012-04-02: error 5.89x the test error, no data drift
+[monitor] week of 2012-04-09: error 5.54x the test error, no data drift
+[monitor] week of 2012-04-16: error 4.64x the test error, no data drift
+[monitor] week of 2012-04-23: error 4.76x the test error, no data drift
+[monitor] week of 2012-04-30: error 4.28x the test error, no data drift
+[monitor] week of 2012-05-07: error 4.25x the test error, no data drift
+[monitor] week of 2012-05-14: error 4.69x the test error, no data drift
+[monitor] week of 2012-05-21: error 3.53x the test error, drift in hum
+[monitor] week of 2012-05-28: error 4.88x the test error, no data drift
+[monitor] week of 2012-06-04: error 5.12x the test error, no data drift
+[monitor] week of 2012-06-11: error 5.17x the test error, no data drift
+[monitor] week of 2012-06-18: error 3.83x the test error, no data drift
+[monitor] week of 2012-06-25: error 4.07x the test error, no data drift
+[monitor] week of 2012-07-02: error 3.91x the test error, drift in temp, atemp
+[monitor] week of 2012-07-09: error 4.60x the test error, drift in temp, atemp
+[monitor] week of 2012-07-16: error 4.54x the test error, drift in atemp
+[monitor] week of 2012-07-23: error 5.18x the test error, drift in weathersit, temp, atemp
+[monitor] week of 2012-07-30: error 5.13x the test error, drift in temp, atemp
+[monitor] week of 2012-08-06: error 4.93x the test error, drift in temp, atemp
+[monitor] week of 2012-08-13: error 5.13x the test error, no data drift
+[monitor] week of 2012-08-20: error 4.93x the test error, no data drift
+[monitor] week of 2012-08-27: error 5.00x the test error, no data drift
+[monitor] week of 2012-09-03: error 5.40x the test error, no data drift
+[monitor] week of 2012-09-10: error 6.59x the test error, drift in weathersit
+[monitor] week of 2012-09-17: error 6.34x the test error, no data drift
+[monitor] week of 2012-09-24: error 6.54x the test error, no data drift
+[monitor] week of 2012-10-01: error 5.84x the test error, no data drift
+[monitor] week of 2012-10-08: error 7.57x the test error, no data drift
+[monitor] week of 2012-10-15: error 6.71x the test error, no data drift
+[monitor] week of 2012-10-22: error 6.48x the test error, no data drift
+[monitor] week of 2012-10-29: error 6.61x the test error, drift in weekday
+[monitor] week of 2012-11-05: error 6.76x the test error, no data drift
+[monitor] week of 2012-11-12: error 6.35x the test error, no data drift
+[monitor] week of 2012-11-19: error 4.19x the test error, no data drift
+[monitor] week of 2012-11-26: error 6.36x the test error, no data drift
+[monitor] week of 2012-12-03: error 6.34x the test error, no data drift
+[monitor] week of 2012-12-10: error 6.49x the test error, no data drift
+[monitor] week of 2012-12-17: error 4.09x the test error, no data drift
+[monitor] week of 2012-12-24: error 1.33x the test error, no data drift

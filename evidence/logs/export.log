@@ -1,0 +1,4 @@
+[export] 78 weeks checked from 13129 predictions and 13129 labels
+[export] Data drift: 8 alerts listing all 18 flagged weeks
+[export] Model error over 2x: 23 alerts listing all 64 flagged weeks
+[export] wrote evidence/live-monitoring.json, evidence/alerts.json and evidence/stack.json
