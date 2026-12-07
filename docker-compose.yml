@@ -52,8 +52,10 @@ services:
       retries: 5
 
   # Creates the indices, the dashboard and the alert rules, then exits.
+  # setup, monitor and replay run the image the api service builds, so nothing is pulled for them.
   setup:
     image: monitoring-app:latest
+    pull_policy: never
     command: ["python", "-m", "app.setup"]
     environment:
       ES_URL: http://elasticsearch:9200
@@ -100,6 +102,7 @@ services:
 
   monitor:
     image: monitoring-app:latest
+    pull_policy: never
     command: ["python", "-m", "app.monitor"]
     environment:
       ES_URL: http://elasticsearch:9200
@@ -113,6 +116,7 @@ services:
 
   replay:
     image: monitoring-app:latest
+    pull_policy: never
     command: ["python", "-m", "app.replay", "--api", "http://api:8000"]
     depends_on:
       api:

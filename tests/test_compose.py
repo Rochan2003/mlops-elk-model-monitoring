@@ -38,6 +38,12 @@ def test_app_containers_are_locked_down(services):
         assert "no-new-privileges:true" in s["security_opt"], name
 
 
+def test_the_app_image_is_built_by_the_api_and_never_pulled(services):
+    assert "build" in services["api"]
+    for name in ("setup", "monitor", "replay"):
+        assert "build" not in services[name] and services[name]["pull_policy"] == "never", name
+
+
 def test_elastic_images_are_pinned_by_digest(services):
     for name in ("elasticsearch", "kibana", "logstash"):
         assert ":9.5.7@sha256:" in services[name]["image"], name
