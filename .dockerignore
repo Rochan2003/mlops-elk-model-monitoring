@@ -1,0 +1,6 @@
+*
+!requirements.txt
+!data/hour.csv
+!app/
+**/__pycache__
+**/*.pyc
