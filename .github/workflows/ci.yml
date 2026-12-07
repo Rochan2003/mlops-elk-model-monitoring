@@ -1,0 +1,73 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  tests:
+    name: Unit tests and the committed evidence
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+      - name: Run the tests that do not need the stack
+        run: pytest -m "not stack" -v
+
+  stack:
+    name: Full stack, replay, monitor and alerts
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+      - name: Start Elasticsearch, Kibana, the API and the monitor
+        run: docker compose up --build --wait api monitor
+      - name: Replay July 2011 to December 2012 through the API
+        run: docker compose run --rm replay
+      - name: Wait until every week is checked and alerted, then export the results
+        run: python scripts/export_evidence.py
+      - name: Run every test, with the evidence tests on this run's export
+        run: pytest -v
+      - name: Results of this run
+        if: always()
+        run: |
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          live = json.load(open("evidence/live-monitoring.json"))
+          stack = json.load(open("evidence/stack.json"))
+          print("| | this run |\n|---|---|")
+          for name, n in stack["documents"].items():
+              print(f"| documents in {name} | {n} |")
+          print(f"| weeks with data drift | {sum(w['data_drift'] for w in live)} |")
+          print(f"| weeks with error over 2x | {sum(w['error_alert'] for w in live)} |")
+          for rule in stack["rules"]:
+              print(f"| rule {rule['name']} | {rule['last_outcome']} |")
+          PY
+      - name: Save the compose logs
+        if: always()
+        run: docker compose logs --no-color > compose.log
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: stack-run
+          path: |
+            compose.log
+            evidence/live-monitoring.json
+            evidence/alerts.json
+            evidence/stack.json
+      - name: Stop everything
+        if: always()
+        run: docker compose down -v
